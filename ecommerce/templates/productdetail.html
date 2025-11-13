@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>ABOUT US</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">ABOUT US</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+
+    <!-- Start About Page  -->
+    <div class="about-box-main">
+        <div class="container">
+            <div class="row">
+				<div class="col-lg-6">
+                    <div class="banner-frame"> <img class="img-fluid" src="{{products.image.url}}" alt="" />
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="noo-sh-title-top">{{products.name}}</span></h2>
+                    <h4 class="mt-3">Price:Rs{{products.price}}</h4>
+                    <h4 class="mt-2">{% if products.stock > 0 %}Currently {{products.stock}} items available{% endif %}</h4>
+                    <h4 class="mt-2"><b>SHORT DESCRIPTION</b></h4>
+                    <p style="text-align:justify;line-height:2.5;">{{products.description}}</p>
+
+                    {% if user.is_superuser == True %}
+                                <a class="btn hvr-hover" href="{% url 'shop:addstock' products.id %}">Add stock</a>
+                    {% else %}
+                                {% if products.stock > 0 %}
+                                     <a class="btn hvr-hover" href="{% url 'cart:addtocart' products.id %}">Add to Cart</a>
+                                {% else %}
+                                        <h3>Out of stock</h3>
+                                {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+
+
+
+
+<!--{% url 'admin:index' %}-->
